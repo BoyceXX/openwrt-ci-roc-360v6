@@ -708,7 +708,7 @@ load_custom_packages() {
   mkdir -p "$SPARSE_ROOT"
 
   git_clone_package_repo "$GOLANG_REPO" "$GOLANG_REF" "$SDK_ROOT/feeds/packages/lang/golang" \
-  Makefile
+  golang/Makefile
 
   if selection_in luci-app-aria2; then
     git_sparse_clone "$ARIA2_REF" "$PACKAGES_REPO" feeds/packages net/aria2
