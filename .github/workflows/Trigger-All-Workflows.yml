@@ -1,0 +1,42 @@
+name: Trigger-All-Workflows
+
+on:
+  workflow_dispatch:
+    inputs:
+      ipq60xx_libwrt:
+        description: 运行 IPQ60XX-LibWrt (360V6)
+        required: false
+        type: boolean
+        default: true
+      ipq60xx_nowifi_libwrt:
+        description: 运行 IPQ60XX-LibWrt-NoWifi (360V6 无WiFi)
+        required: false
+        type: boolean
+        default: true
+  schedule:
+    # 每周五 20:00 UTC = 北京时间周六 04:00
+    - cron: "0 20 * * 5"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: trigger-all-workflows-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+
+    IPQ60XX-LibWrt:
+      if: ${{ github.event_name == 'schedule' || inputs.ipq60xx_libwrt }}
+      uses: ./.github/workflows/IPQ60XX-LibWrt.yml
+      permissions:
+        contents: write
+        actions: write
+
+    IPQ60XX-NoWifi-LibWrt:
+      if: ${{ github.event_name == 'schedule' || inputs.ipq60xx_nowifi_libwrt }}
+      uses: ./.github/workflows/IPQ60XX-LibWrt-NoWifi.yml
+      permissions:
+        contents: write
+        actions: write
