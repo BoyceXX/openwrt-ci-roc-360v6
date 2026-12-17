@@ -17,12 +17,14 @@ jobs:
       contents: write
       actions: write
     with:
-      repo_url: https://github.com/laipeng668/openwrt-6.x.git
-      repo_branch: 25.12-nss
+      repo_url: https://github.com/laipeng668/immortalwrt.git
+      repo_branch: openwrt-25.12
       config_file: configs/IPQ60XX.config
       firmware_tag: IPQ60XX
-      kernel_file: kernel-6.12
+      kernel_file: kernel-6.18
       artifact_prefix: IPQ60XX
-      manifest_file: libwrt-qualcommax-ipq60xx.manifest
+      manifest_file: immortalwrt-qualcommax-ipq60xx.manifest
+      extra_config: |
+        CONFIG_TESTING_KERNEL=y
       release_summary: >-
-        这是为 360V6 (qihoo_360v6) 精简的定制固件，开启全功能NSS的6.12内核，仅保留 360v6 机型；科学上网集成 Nikki (Mihomo) 与 Momo (sing-box)；已剔除 Ariang、Frp、WechatPush、OAF(应用过滤)、SmartDNS、Btop 等非核心插件，具体详见 IPQ60XX.config 和 General.config。
+        这是为 360V6 (qihoo_360v6) 精简的定制固件，6.18 内核(CONFIG_TESTING_KERNEL)开启全功能 NSS，仅保留 360v6 机型；科学上网集成 PassWall(Xray/VLESS-Reality、Hysteria2、TUIC v5 等多协议)；已剔除 Ariang、Frp、WechatPush、OAF(应用过滤)、SmartDNS、Btop 等非核心插件，具体详见 IPQ60XX.config 和 General.config。
