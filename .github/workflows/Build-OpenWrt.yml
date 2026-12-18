@@ -379,14 +379,29 @@ jobs:
         name: ${{ needs.Build.outputs.artifact_name }}
         path: artifacts/firmware
 
+    # 时间戳发布标签(复刻旧版方案):<firmware_tag>-<北京时间YYYYMMDD-HHMMSS>-<短SHA>
+    # 每次成功构建生成一个独立的 release 页面留档,不再滚动覆盖同一个 release。
+    - name: Prepare Release Metadata(生成时间戳发布标签)
+      run: |
+        NOW_EPOCH=$(date +%s)
+        DATE_TAG=$(TZ=Asia/Shanghai date -d "@${NOW_EPOCH}" +"%Y%m%d-%H%M%S")
+        DATE_NAME=$(TZ=Asia/Shanghai date -d "@${NOW_EPOCH}" +"%Y-%m-%d %H:%M:%S")
+        SHORT_SHA="${GITHUB_SHA:0:7}"
+        RELEASE_TAG="${{ inputs.firmware_tag }}-${DATE_TAG}-${SHORT_SHA}"
+        RELEASE_NAME="${DATE_NAME} for ${{ inputs.firmware_tag }}"
+        echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
+        echo "RELEASE_NAME=${RELEASE_NAME}" >> "$GITHUB_ENV"
+        echo "Release tag: ${RELEASE_TAG}"
+        echo "Release name: ${RELEASE_NAME}"
+
     - name: Upload Firmware To Release(发布固件)
       uses: ncipollo/release-action@v1
       with:
-        name: ${{ inputs.firmware_tag }}
+        name: ${{ env.RELEASE_NAME }}
         allowUpdates: true
         replacesArtifacts: true
         artifactErrorsFailBuild: true
-        tag: ${{ inputs.firmware_tag }}
+        tag: ${{ env.RELEASE_TAG }}
         token: ${{ github.token }}
         artifacts: artifacts/firmware/*
         body: |
