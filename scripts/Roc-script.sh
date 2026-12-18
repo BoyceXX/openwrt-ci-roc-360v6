@@ -15,6 +15,31 @@ set -euo pipefail
 export GIT_TERMINAL_PROMPT=0
 git config --global --unset-all http.https://github.com/.extraheader 2>/dev/null || true
 
+# ---------------------------------------------------------------
+# 修复:让 CONFIG_TESTING_KERNEL 真正生效(切换 6.18 内核)
+# ---------------------------------------------------------------
+# 上游树(laipeng668/immortalwrt@openwrt-25.12)的 config/Config-build.in 中:
+#     config TESTING_KERNEL
+#         depends on HAS_TESTING_KERNEL
+# 但隐藏符号 HAS_TESTING_KERNEL 在全树任何地方都没有定义,导致
+# make defconfig 总是把 CONFIG_TESTING_KERNEL=y 丢弃,qualcommax 永远
+# 停在默认 KERNEL_PATCHVER=6.12(上游自己的 JDCloud-6.18 workflow 同样
+# 受此影响,实际编出来的仍是 6.12)。
+# 树里已备好 target/linux/qualcommax/{config-6.18,patches-6.18},
+# 这里补上缺失的定义,让开关正常工作:
+# TESTING_KERNEL=y 在 defconfig 后保留 → include/kernel-version.mk 把
+# KERNEL_PATCHVER 切到 KERNEL_TESTING_PATCHVER=6.18(kernel-6.18=6.18.68)。
+if [ -f config/Config-build.in ] && ! grep -q "^config HAS_TESTING_KERNEL" config/Config-build.in; then
+  cat >> config/Config-build.in <<'EOF'
+
+# 360v6 custom (Roc-script.sh): 补上缺失的 HAS_TESTING_KERNEL 定义,
+# 使 CONFIG_TESTING_KERNEL 能通过 defconfig 切换到 6.18 测试内核
+config HAS_TESTING_KERNEL
+	bool
+	default y
+EOF
+fi
+
 # 位置参数(由 Build-OpenWrt.yml 传入): $1 = 设备配置文件路径, $2 = General 配置文件路径
 WORKSPACE="${GITHUB_WORKSPACE:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 DEVICE_CONFIG_FILE="${1:-${CONFIG_FILE:-}}"
