@@ -82,9 +82,11 @@
     的正常提示,不是错误;
   - "Not overriding core package 'xray-core'/'geoview'" 警告为 feed 与克隆包
     同名共存时的正常现象,构建实际使用的就是 passwall-packages 版本;
-- **遗留风险**:切到真 6.18 后,NSS 源码(12.5.2024.11 版)能否对 6.18 头文件
-  编译尚未经上游验证(上游从未真正编出过 6.18);若此项失败请把日志存下来
-  发我分析;
+- **2026-12-18 构建成功(IPQ60XX 主构建)**:release 正文确认**内核 6.18.68**
+  (`HAS_TESTING_KERNEL` 修复生效,6.18 真正落地),NSS 四件套与 PassWall
+  (hysteria/Xray,Go 1.27.5)全部编译通过;固件位于滚动 release `IPQ60XX`
+  (上游自 2026-03 起改为固定 tag + `allowUpdates` + `replacesArtifacts` 的
+  滚动发布,不再每次生成时间戳 release 页面);NoWifi 构建状态待确认;
 - `laipeng668/immortalwrt @ openwrt-25.12`:kernel-6.12 与 kernel-6.18(6.18.68)
   均在;`target/linux/qualcommax/{config-6.18,patches-6.18}` 均已备好;
   `qihoo_360v6` 设备定义/DTS/校准/升级脚本齐全;NSS feed 与默认包齐全;
