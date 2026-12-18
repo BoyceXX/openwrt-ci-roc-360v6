@@ -153,10 +153,12 @@ rm -rf feeds/packages/net/ariang
 rm -rf feeds/packages/net/frp
 rm -rf feeds/packages/lang/golang
 
-# Golang:固定 25.x(给 PassWall/Nikki/Momo 等编译用)
+# Golang:固定 27.x = Go 1.27.5。
+# 注意:passwall-packages 自带的 Xray-core 26.11.9 的 go.mod 要求 go >= 1.27,
+# 用 25.x(Go 1.25.14)会导致 "golang 版本太低" 编译错误;26.x(Go 1.26)也不够。
 rm -rf feeds/packages/lang/golang
-git clone --depth 1 -b 25.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
-record_git_revision https://github.com/sbwml/packages_lang_golang 25.x feeds/packages/lang/golang
+git clone --depth 1 -b 27.x https://github.com/sbwml/packages_lang_golang feeds/packages/lang/golang
+record_git_revision https://github.com/sbwml/packages_lang_golang 27.x feeds/packages/lang/golang
 
 # -----------------------------
 # 重要:不再单独删除 feeds/packages/net 的"核心库"

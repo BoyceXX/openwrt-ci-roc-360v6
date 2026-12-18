@@ -65,7 +65,11 @@
   由 `config/Config-ipq.in` 提供;PassWall 相关 INCLUDE 符号与上游 General.config 一致;
 - `Openwrt-Passwall/openwrt-passwall`(10k+ star)与 `openwrt-passwall-packages`
   均活跃(2026-12-16 仍有提交),main 分支存在;
-- `sbwml/packages_lang_golang@25.x`(Go 1.25.14)、`nikkinikki-org/OpenWrt-nikki@main`、
-  `nikkinikki-org/OpenWrt-momo@main` 分支均存在;
+- `sbwml/packages_lang_golang@27.x`(Go **1.27.5**)——Xray-core 26.11.9(passwall-packages
+  当前版本)的 go.mod 要求 `go >= 1.27`,必须用 27.x;25.x(Go 1.25.14)/26.x 均不够;
+- `nikkinikki-org/OpenWrt-nikki@main`、`nikkinikki-org/OpenWrt-momo@main` 分支均存在;
+- `Openwrt-Passwall/openwrt-passwall-packages` 当前包列表:xray-core(26.11.9)、
+  hysteria(2.14.1)、geoview、sing-box、naiveproxy、shadowsocks-rust 等;
+  **无 tuic-client**,故 General.config 中 `INCLUDE_tuic_client` 关闭(与上游一致);
 - `Roc-script.sh` 语法检查通过;所有 workflow YAML 语法校验通过;
   完整编译验证需在 GitHub Actions 触发一次构建(约 1-2 小时)。
